@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monkey Gesture - Hand Gesture Recognition</title>
+    <meta name="description" content="Real-time hand gesture recognition — make a gesture and see the monkey match it!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <!-- Animated background -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-emoji">🐵</span>
+                <h1>Monkey Gesture</h1>
+            </div>
+            <div class="header-controls">
+                <div class="status-badge" id="statusBadge">
+                    <span class="status-dot"></span>
+                    <span id="statusText">Connecting...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content: Side-by-Side -->
+    <main class="main-content">
+        <div class="side-by-side">
+            <!-- LEFT: Live Camera Feed -->
+            <div class="panel camera-panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <span class="panel-icon">📷</span>
+                        <h2>Your Camera</h2>
+                    </div>
+                    <div class="panel-badges">
+                        <div class="fps-badge" id="fpsBadge">-- FPS</div>
+                        <div class="live-badge">
+                            <span class="rec-dot"></span>
+                            LIVE
+                        </div>
+                    </div>
+                </div>
+                <div class="video-container" id="videoContainer">
+                    <img src="{{ url_for('video_feed') }}" alt="Live webcam feed" class="video-feed" id="videoFeed">
+                    <div class="video-placeholder" id="videoPlaceholder" style="display:none;">
+                        <span class="placeholder-icon">📷</span>
+                        <p>Camera paused</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Monkey Image -->
+            <div class="panel monkey-panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <span class="panel-icon">🐵</span>
+                        <h2>Monkey Says</h2>
+                    </div>
+                    <div class="gesture-tag" id="gestureTag">
+                        <span id="gestureEmoji">👋</span>
+                        <span id="gestureName">Waiting...</span>
+                    </div>
+                </div>
+                <div class="monkey-container" id="monkeyContainer">
+                    <div class="monkey-waiting" id="monkeyWaiting">
+                        <div class="waiting-emoji">🐵</div>
+                        <p>Show a gesture to see the monkey react!</p>
+                        <div class="gesture-hints">
+                            <span>✌️ Peace</span>
+                            <span>👍 Thumbs Up</span>
+                            <span>🖐️ Open Palm</span>
+                            <span>☝️ Point Up</span>
+                            <span>🤙 Hang Loose</span>
+                        </div>
+                    </div>
+                    <img src="" alt="Monkey reaction" class="monkey-image" id="monkeyImage" style="display:none;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-bar">
+            <button class="control-btn btn-stop" id="btnStop" title="Stop Camera">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="6" width="12" height="12" rx="2" />
+                </svg>
+                <span>Stop</span>
+            </button>
+            <button class="control-btn btn-start" id="btnStart" title="Start Camera" style="display:none;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="8,5 19,12 8,19" />
+                </svg>
+                <span>Start</span>
+            </button>
+            <button class="control-btn btn-close" id="btnClose" title="Close">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+                <span>Close</span>
+            </button>
+        </div>
+
+        <!-- Gesture Cards -->
+        <section class="gesture-cards">
+            <div class="gesture-card" data-gesture="peace">
+                <span class="gc-emoji">✌️</span>
+                <span class="gc-name">Peace</span>
+            </div>
+            <div class="gesture-card" data-gesture="thumbs_up">
+                <span class="gc-emoji">👍</span>
+                <span class="gc-name">Thumbs Up</span>
+            </div>
+            <div class="gesture-card" data-gesture="open_palm">
+                <span class="gc-emoji">🖐️</span>
+                <span class="gc-name">Open Palm</span>
+            </div>
+            <div class="gesture-card" data-gesture="pointing_up">
+                <span class="gc-emoji">☝️</span>
+                <span class="gc-name">Point Up</span>
+            </div>
+            <div class="gesture-card" data-gesture="hang_loose">
+                <span class="gc-emoji">🤙</span>
+                <span class="gc-name">Hang Loose</span>
+            </div>
+            <div class="gesture-card" data-gesture="fist">
+                <span class="gc-emoji">✊</span>
+                <span class="gc-name">Fist</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Built with MediaPipe + OpenCV + Flask | Hand Gesture Recognition 🐵</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+
+</html>
